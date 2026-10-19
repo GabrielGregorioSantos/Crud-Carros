@@ -1,0 +1,5 @@
+<div class="page-header"><h1>Vendas</h1><a routerLink="/vendas/nova" class="btn btn-primary">+ Nova venda</a></div>
+<div *ngIf="error" class="error-message">{{ error }}</div><div *ngIf="loading" class="card">Carregando...</div>
+<ng-container *ngIf="!loading && sales.length; else empty"><table><thead><tr><th>Cliente</th><th>CPF</th><th>Carro</th><th>Placa</th><th>Valor</th><th>Data</th><th>Ações</th></tr></thead>
+<tbody><tr *ngFor="let sale of sales"><td>{{ sale.cliente_nome }}</td><td>{{ sale.cliente_cpf }}</td><td>{{ sale.carro_marca }} {{ sale.carro_modelo }}</td><td>{{ sale.carro_placa || '-' }}</td><td>{{ formatPrice(sale.valor) }}</td><td>{{ formatDate(sale.data_venda) }}</td><td><button (click)="remove(sale.id!)" class="btn btn-danger">Excluir</button></td></tr></tbody></table></ng-container>
+<ng-template #empty><div *ngIf="!loading" class="card empty-state">Nenhuma venda cadastrada.</div></ng-template>

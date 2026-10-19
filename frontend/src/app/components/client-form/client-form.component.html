@@ -1,0 +1,9 @@
+<div class="page-header"><h1>{{ id ? 'Editar cliente' : 'Novo cliente' }}</h1></div>
+<div *ngIf="error" class="error-message">{{ error }}</div>
+<form class="card form-grid" (ngSubmit)="save()">
+<div class="form-field"><label>Nome *</label><input [(ngModel)]="client.nome" name="nome" required></div>
+<div class="form-field"><label>CPF *</label><input [(ngModel)]="client.cpf" name="cpf" required></div>
+<div class="form-field"><label>Telefone</label><input [(ngModel)]="client.telefone" name="telefone"></div>
+<div class="form-field"><label>E-mail</label><input type="email" [(ngModel)]="client.email" name="email"></div>
+<div class="form-actions"><button class="btn btn-primary" type="submit" [disabled]="saving">{{ saving ? 'Salvando...' : 'Salvar' }}</button><a routerLink="/clientes" class="btn btn-secondary">Cancelar</a></div>
+</form>

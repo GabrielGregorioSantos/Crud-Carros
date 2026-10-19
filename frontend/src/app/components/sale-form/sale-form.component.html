@@ -1,0 +1,8 @@
+<div class="page-header"><h1>Nova venda</h1></div>
+<div *ngIf="error" class="error-message">{{ error }}</div>
+<form class="card form-grid" (ngSubmit)="save()">
+<div class="form-field"><label>Cliente *</label><select [(ngModel)]="sale.cliente_id" name="cliente" required><option [ngValue]="0">Selecione o cliente</option><option *ngFor="let client of clients" [ngValue]="client.id">{{ client.nome }} — {{ client.cpf }}</option></select><small *ngIf="!clients.length">Cadastre um cliente antes de realizar a venda.</small></div>
+<div class="form-field"><label>Carro disponível *</label><select [(ngModel)]="sale.carro_id" name="carro" required><option [ngValue]="0">Selecione o carro</option><option *ngFor="let car of cars" [ngValue]="car.id">{{ car.marca }} {{ car.modelo }} — {{ car.ano }} — {{ car.placa || 'sem placa' }}</option></select><small *ngIf="!cars.length">Cadastre um carro disponível antes de realizar a venda.</small></div>
+<div class="form-field"><label>Valor da venda *</label><input type="number" min="0.01" step="0.01" [(ngModel)]="sale.valor" name="valor" required></div>
+<div class="form-actions"><button class="btn btn-primary" type="submit" [disabled]="saving">{{ saving ? 'Registrando...' : 'Registrar venda' }}</button><a routerLink="/vendas" class="btn btn-secondary">Cancelar</a></div>
+</form>

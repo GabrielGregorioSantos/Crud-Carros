@@ -1,0 +1,49 @@
+<div class="page-header">
+  <h1>Carros</h1>
+  <a routerLink="/novo" class="btn btn-primary">+ Novo carro</a>
+</div>
+
+<div class="search">
+  <input type="text" [(ngModel)]="search" (input)="load()" placeholder="Buscar por marca">
+  <select [(ngModel)]="status" (change)="load()">
+    <option value="">Todos os status</option>
+    <option value="disponivel">Disponível</option>
+    <option value="vendido">Vendido</option>
+    <option value="reservado">Reservado</option>
+    <option value="manutencao">Manutenção</option>
+  </select>
+</div>
+
+<div *ngIf="error" class="error-message">{{ error }}</div>
+<div *ngIf="loading" class="card">Carregando...</div>
+
+<ng-container *ngIf="!loading && cars.length; else empty">
+  <table>
+    <thead>
+      <tr>
+        <th>Marca</th><th>Modelo</th><th>Ano</th><th>Placa</th><th>Km</th><th>Preço</th><th>Status</th><th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let car of cars">
+        <td>{{ car.marca }}</td>
+        <td>{{ car.modelo }}</td>
+        <td>{{ car.ano }}</td>
+        <td>{{ car.placa || '-' }}</td>
+        <td>{{ car.quilometragem ?? 0 | number:'1.0-0' }}</td>
+        <td>{{ formatPrice(car.preco) }}</td>
+        <td>{{ car.status }}</td>
+        <td>
+          <div class="row-actions">
+            <a [routerLink]="['/editar', car.id]" class="btn btn-secondary">Editar</a>
+            <button (click)="remove(car.id!)" class="btn btn-danger">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</ng-container>
+
+<ng-template #empty>
+  <div *ngIf="!loading" class="card empty-state">Nenhum carro encontrado.</div>
+</ng-template>

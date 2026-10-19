@@ -1,0 +1,83 @@
+<div class="page-header">
+  <h1>{{ id ? 'Editar carro' : 'Novo carro' }}</h1>
+</div>
+
+<div *ngIf="error" class="error-message">{{ error }}</div>
+
+<form class="card" (ngSubmit)="save()">
+  <div class="form-field">
+    <label for="marca">Marca *</label>
+    <input id="marca" type="text" [(ngModel)]="car.marca" name="marca" required>
+  </div>
+
+  <div class="form-field">
+    <label for="modelo">Modelo *</label>
+    <input id="modelo" type="text" [(ngModel)]="car.modelo" name="modelo" required>
+  </div>
+
+  <div class="form-field">
+    <label for="ano">Ano *</label>
+    <input id="ano" type="number" [(ngModel)]="car.ano" name="ano" min="1886" required>
+  </div>
+
+  <div class="form-field">
+    <label for="placa">Placa</label>
+    <input id="placa" type="text" [(ngModel)]="car.placa" name="placa">
+  </div>
+
+  <div class="form-field">
+    <label for="cor">Cor</label>
+    <input id="cor" type="text" [(ngModel)]="car.cor" name="cor">
+  </div>
+
+  <div class="form-field">
+    <label for="quilometragem">Quilometragem</label>
+    <input id="quilometragem" type="number" [(ngModel)]="car.quilometragem" name="quilometragem" min="0">
+  </div>
+
+  <div class="form-field">
+    <label for="preco">Preço</label>
+    <input id="preco" type="number" [(ngModel)]="car.preco" name="preco" min="0" step="0.01">
+  </div>
+
+  <div class="form-field">
+    <label for="combustivel">Combustível</label>
+    <select id="combustivel" [(ngModel)]="car.combustivel" name="combustivel">
+      <option value="">Selecione</option>
+      <option value="gasolina">Gasolina</option>
+      <option value="etanol">Etanol</option>
+      <option value="flex">Flex</option>
+      <option value="diesel">Diesel</option>
+      <option value="hibrido">Híbrido</option>
+      <option value="eletrico">Elétrico</option>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="cambio">Câmbio</label>
+    <select id="cambio" [(ngModel)]="car.cambio" name="cambio">
+      <option value="">Selecione</option>
+      <option value="manual">Manual</option>
+      <option value="automatico">Automático</option>
+      <option value="automatizado">Automatizado</option>
+      <option value="cvt">CVT</option>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="status">Status</label>
+    <select id="status" [(ngModel)]="car.status" name="status">
+      <option value="disponivel">Disponível</option>
+      <option value="vendido">Vendido</option>
+      <option value="reservado">Reservado</option>
+      <option value="manutencao">Manutenção</option>
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Salvando...' : 'Salvar' }}
+    </button>
+    <a routerLink="/" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>

@@ -1,0 +1,8 @@
+<div class="page-header"><h1>Clientes</h1><a routerLink="/clientes/novo" class="btn btn-primary">+ Novo cliente</a></div>
+<div class="search"><input [(ngModel)]="search" (input)="load()" placeholder="Buscar por nome, CPF ou e-mail"></div>
+<div *ngIf="error" class="error-message">{{ error }}</div>
+<div *ngIf="loading" class="card">Carregando...</div>
+<ng-container *ngIf="!loading && clients.length; else empty">
+<table><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th><th>Ações</th></tr></thead>
+<tbody><tr *ngFor="let client of clients"><td>{{ client.nome }}</td><td>{{ client.cpf }}</td><td>{{ client.telefone || '-' }}</td><td>{{ client.email || '-' }}</td><td><div class="row-actions"><a [routerLink]="['/clientes/editar', client.id]" class="btn btn-secondary">Editar</a><button (click)="remove(client.id!)" class="btn btn-danger">Excluir</button></div></td></tr></tbody></table>
+</ng-container><ng-template #empty><div *ngIf="!loading" class="card empty-state">Nenhum cliente encontrado.</div></ng-template>
